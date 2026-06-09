@@ -1,0 +1,28 @@
+# Changelog
+
+## v0.5.0
+
+### Added
+
+- Add Excloud Email Terraform resources:
+  - `excloud_email_domain`
+  - `excloud_email_template`
+  - `excloud_email_smtp_credential`
+  - `excloud_email_configuration_set`
+  - `excloud_email_suppression`
+- Add Excloud Stream Terraform resources:
+  - `excloud_stream_cluster`
+  - `excloud_stream_topic`
+  - `excloud_stream_user`
+  - `excloud_stream_acl`
+- Add provider overrides for `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` and `stream_base_url` / `EXCLOUD_STREAM_BASE_URL`.
+- Add Email and Stream examples and Terraform Registry documentation pages.
+
+### Fixed
+
+- Use Terraform framework object-list values for Email domain `dns_records`, allowing computed DNS records to plan, apply, refresh, and destroy correctly.
+
+### Verified
+
+- Live-tested Email template, configuration set, domain, suppression, and SMTP credential create/read/destroy flows with `~/.exc/config` credentials.
+- Verified SMTP credentials against an existing verified sender domain.

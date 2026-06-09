@@ -1,12 +1,12 @@
 ---
 page_title: "Excloud Provider"
 description: |-
-  Terraform provider for Excloud compute, storage, networking, object-storage, DNS, and IAM resources.
+  Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, and Email resources.
 ---
 
 # Excloud Provider
 
-The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, and IAM service accounts and policies.
+The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "0.4.0"
+      version = "0.5.0"
     }
   }
 }
@@ -38,7 +38,7 @@ provider "excloud" {
 
 ## Authentication
 
-The provider uses the same resolved credentials for every resource and data source, including compute, buckets, DNS, and IAM. Resolution order is:
+The provider uses the same resolved credentials for every resource and data source, including compute, buckets, DNS, IAM, Stream, and Email. Resolution order is:
 
 1. Explicit provider attributes.
 2. Environment variables.
@@ -54,6 +54,8 @@ Supported attributes and corresponding environment variables:
 - `buckets_base_url` / `EXCLOUD_BUCKETS_BASE_URL`
 - `iam_base_url` / `EXCLOUD_IAM_BASE_URL`
 - `dns_base_url` / `EXCLOUD_DNS_BASE_URL`
+- `stream_base_url` / `EXCLOUD_STREAM_BASE_URL` (defaults to `https://stream.excloud.dev`)
+- `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` (defaults to `https://email.excloud.dev`)
 
 ## Available Resources
 
@@ -73,6 +75,15 @@ Supported attributes and corresponding environment variables:
 - `excloud_iam_service_account`
 - `excloud_iam_policy`
 - `excloud_iam_policy_binding`
+- `excloud_stream_cluster`
+- `excloud_stream_topic`
+- `excloud_stream_user`
+- `excloud_stream_acl`
+- `excloud_email_domain`
+- `excloud_email_template`
+- `excloud_email_smtp_credential`
+- `excloud_email_configuration_set`
+- `excloud_email_suppression`
 
 ## Available Data Sources
 

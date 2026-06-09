@@ -1,8 +1,8 @@
 # Excloud Terraform Provider
 
-Terraform provider for Excloud compute, storage, networking, object-storage, DNS, and IAM resources.
+Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, and Email resources.
 
-Use it to provision virtual machines, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, and IAM service accounts and policies from Terraform.
+Use it to provision virtual machines, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials from Terraform.
 
 ## Resources
 
@@ -22,6 +22,15 @@ Use it to provision virtual machines, block volumes, snapshots, public IPv4 rese
 - `excloud_iam_service_account`
 - `excloud_iam_policy`
 - `excloud_iam_policy_binding`
+- `excloud_stream_cluster`
+- `excloud_stream_topic`
+- `excloud_stream_user`
+- `excloud_stream_acl`
+- `excloud_email_domain`
+- `excloud_email_template`
+- `excloud_email_smtp_credential`
+- `excloud_email_configuration_set`
+- `excloud_email_suppression`
 
 ## Data sources
 
@@ -43,7 +52,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "~> 0.4"
+      version = "~> 0.5"
     }
   }
 }
@@ -58,7 +67,7 @@ provider "excloud" {
 
 ## Authentication
 
-The provider uses the same credentials for compute, buckets, DNS, IAM, and all other resources/data sources. Resolution order is:
+The provider uses the same credentials for compute, buckets, DNS, IAM, Stream, Email, and all other resources/data sources. Resolution order is:
 
 1. Explicit provider attributes.
 2. Environment variables.
@@ -74,6 +83,8 @@ Supported attributes and corresponding environment variables:
 - `buckets_base_url` / `EXCLOUD_BUCKETS_BASE_URL`
 - `iam_base_url` / `EXCLOUD_IAM_BASE_URL`
 - `dns_base_url` / `EXCLOUD_DNS_BASE_URL`
+- `stream_base_url` / `EXCLOUD_STREAM_BASE_URL` (defaults to `https://stream.excloud.dev`)
+- `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` (defaults to `https://email.excloud.dev`)
 
 ## Example
 
