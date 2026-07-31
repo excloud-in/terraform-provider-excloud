@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.6.0
+
+### Added
+
+- Add the `excloud_subnet` resource for creating, reading, importing, and deleting compute subnets.
+- Add subnet acceptance coverage and Terraform Registry documentation.
+
+### Changed
+
+- Move generated SDK imports to the published `go.excloud.dev/sdk` module.
+
 ## v0.5.0
 
 ### Added

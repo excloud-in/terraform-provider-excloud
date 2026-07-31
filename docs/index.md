@@ -6,7 +6,7 @@ description: |-
 
 # Excloud Provider
 
-The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials.
+The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, subnets, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "0.5.0"
+      version = "0.6.0"
     }
   }
 }
@@ -67,6 +67,7 @@ Supported attributes and corresponding environment variables:
 - `excloud_security_group`
 - `excloud_security_group_rule`
 - `excloud_security_group_binding`
+- `excloud_subnet`
 - `excloud_ssh_key`
 - `excloud_bucket`
 - `excloud_bucket_access_key`

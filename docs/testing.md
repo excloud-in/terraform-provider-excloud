@@ -38,6 +38,12 @@ Live create/destroy tests for low-cost resources:
 TF_ACC=1 TF_ACC_CREATE=1 go test -tags=acc ./internal/provider -run 'TestAcc(SSHKey|SecurityGroup)' -count=1
 ```
 
+Subnet create/destroy requires an available IPv6 subnet quota:
+
+```bash
+TF_ACC=1 TF_ACC_CREATE=1 go test -tags=acc ./internal/provider -run TestAccSubnet_basic -count=1
+```
+
 Billable create/destroy tests:
 
 ```bash

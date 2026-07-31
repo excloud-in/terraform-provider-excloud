@@ -2,7 +2,7 @@
 
 Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, and Email resources.
 
-Use it to provision virtual machines, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials from Terraform.
+Use it to provision virtual machines, compute subnets, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials from Terraform.
 
 ## Resources
 
@@ -15,6 +15,7 @@ Use it to provision virtual machines, block volumes, snapshots, public IPv4 rese
 - `excloud_security_group`
 - `excloud_security_group_rule`
 - `excloud_security_group_binding`
+- `excloud_subnet`
 - `excloud_bucket`
 - `excloud_bucket_access_key`
 - `excloud_dns_zone`
@@ -52,7 +53,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "~> 0.5"
+      version = "~> 0.6"
     }
   }
 }
@@ -98,6 +99,13 @@ resource "excloud_volume" "data" {
   name     = "app-data"
   zone_id  = 1
   size_gib = 20
+}
+
+resource "excloud_subnet" "private" {
+  name                   = "private-subnet"
+  zone_id                = 1
+  ipv4_cidr              = "10.1.0.0/16"
+  disable_ipv4_public_ip = true
 }
 
 resource "excloud_snapshot" "data" {

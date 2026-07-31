@@ -88,6 +88,26 @@ terraform state rm excloud_compute_instance.demo
 
 Only do this when you are sure the second workspace should own the VM.
 
+## `excloud_subnet`
+
+Subnets import by ID. Refresh returns the name, zone, IPv4 CIDR, IPv6 CIDR, and public-IPv4 setting, so matching configuration can produce a clean plan:
+
+```bash
+terraform import excloud_subnet.private <subnet_id>
+terraform plan -input=false
+```
+
+The imported configuration must include the required create-time fields:
+
+```hcl
+resource "excloud_subnet" "private" {
+  name                   = "existing-subnet"
+  zone_id                = 1
+  ipv4_cidr              = "172.16.0.0/24"
+  disable_ipv4_public_ip = true
+}
+```
+
 ## `excloud_volume`, `excloud_snapshot`, and object-storage resources
 
 These resources support straightforward import by their remote identifiers:
