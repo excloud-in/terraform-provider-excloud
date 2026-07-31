@@ -1,8 +1,8 @@
 # Excloud Terraform Provider
 
-Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, and Email resources.
+Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, Email, and managed Kubernetes resources.
 
-Use it to provision virtual machines, compute subnets, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, and Email sender domains/templates/SMTP credentials from Terraform.
+Use it to provision virtual machines, compute subnets, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, Email sender domains/templates/SMTP credentials, and managed Kubernetes clusters/workers from Terraform.
 
 ## Resources
 
@@ -32,6 +32,8 @@ Use it to provision virtual machines, compute subnets, block volumes, snapshots,
 - `excloud_email_smtp_credential`
 - `excloud_email_configuration_set`
 - `excloud_email_suppression`
+- `excloud_k8s_cluster`
+- `excloud_k8s_worker`
 
 ## Data sources
 
@@ -45,6 +47,8 @@ Use it to provision virtual machines, compute subnets, block volumes, snapshots,
 - `excloud_iam_service_accounts`
 - `excloud_iam_policies`
 - `excloud_iam_policy_bindings`
+- `excloud_k8s_clusters`
+- `excloud_k8s_instance_types`
 
 ## Usage
 
@@ -53,7 +57,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "~> 0.6"
+      version = "~> 0.7"
     }
   }
 }

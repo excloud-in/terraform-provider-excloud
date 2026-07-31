@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.7.0
+
+### Added
+
+- Add Excloud managed Kubernetes resources:
+  - `excloud_k8s_cluster`
+  - `excloud_k8s_worker`
+- Add Excloud managed Kubernetes data sources:
+  - `excloud_k8s_clusters`
+  - `excloud_k8s_instance_types`
+- Add provider override for `k8s_base_url` / `EXCLOUD_K8S_BASE_URL`.
+
+### Changed
+
+- Migrate Stream and Email clients to `go.excloud.dev/sdk` modules.
+
 ## v0.6.0
 
 ### Added
