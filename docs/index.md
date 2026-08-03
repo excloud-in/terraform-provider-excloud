@@ -15,7 +15,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "0.8.0"
+      version = "0.9.0"
     }
   }
 }
@@ -104,7 +104,8 @@ Supported attributes and corresponding environment variables:
 - `excloud_iam_policy_bindings`
 - `excloud_k8s_clusters`
 - `excloud_k8s_instance_types`
+- `excloud_k8s_kubeconfig`
 
 ## Safety
 
-Some resources create billable infrastructure, including compute instances, volumes, snapshots, public IPv4 reservations, object-storage buckets, and managed Kubernetes clusters. IAM policy bindings can grant access to Excloud resources. Review plans carefully before applying. Sensitive values such as bucket access keys and IAM API-key tokens are stored in Terraform state.
+Some resources create billable infrastructure, including compute instances, volumes, snapshots, public IPv4 reservations, object-storage buckets, and managed Kubernetes clusters. IAM policy bindings can grant access to Excloud resources. Review plans carefully before applying. Sensitive values such as bucket access keys, IAM API-key tokens, and Kubernetes kubeconfigs are stored in Terraform state.

@@ -50,6 +50,7 @@ Use it to provision virtual machines, compute subnets, block volumes, snapshots,
 - `excloud_iam_policy_bindings`
 - `excloud_k8s_clusters`
 - `excloud_k8s_instance_types`
+- `excloud_k8s_kubeconfig`
 
 ## Usage
 
@@ -58,7 +59,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "~> 0.8"
+      version = "~> 0.9"
     }
   }
 }

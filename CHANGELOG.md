@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.0
+
+### Added
+
+- Add the `excloud_k8s_kubeconfig` data source for retrieving managed Kubernetes cluster kubeconfig credentials.
+
+### Fixed
+
+- Hydrate missing managed Kubernetes cluster kubeconfig values during refresh and import without failing refresh when access is unavailable.
+
 ## v0.8.0
 
 ### Added

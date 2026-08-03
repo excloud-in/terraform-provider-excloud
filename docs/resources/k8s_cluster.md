@@ -25,4 +25,6 @@ Required: `name`, `zone_id`, `subnet_id`, `control_plane_instance_type`.
 
 Optional: `control_plane_image_id`, `root_volume_size_gib`, `allocate_public_ipv4`, `security_group_ids`, `ssh_pubkey`, `delete_protection`.
 
-Computed: `id`, `cluster_id`, `state`, `kubernetes_version`, `etcd_version`, `oidc_url`, `control_plane_count`, `worker_count`, `control_plane_dns_name`, `internal_control_plane_dns_name`, `internal_etcd_dns_name`, `pod_cidrs`, `service_cidrs`, `control_plane_vm_ids`, `kubeconfig`.
+Computed: `id`, `cluster_id`, `state`, `kubernetes_version`, `etcd_version`, `oidc_url`, `control_plane_count`, `worker_count`, `control_plane_dns_name`, `internal_control_plane_dns_name`, `internal_etcd_dns_name`, `pod_cidrs`, `service_cidrs`, `control_plane_vm_ids`.
+
+Sensitive computed field: `kubeconfig`. The kubeconfig contains cluster-admin credentials and is stored in Terraform state.
