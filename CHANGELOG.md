@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0
+
+### Added
+
+- Add the `excloud_iam_api_key` resource for creating, reading, importing, and revoking organization API keys.
+- Preserve one-time API-key access tokens as sensitive Terraform state; imported keys cannot recover the token.
+
 ## v0.7.0
 
 ### Added

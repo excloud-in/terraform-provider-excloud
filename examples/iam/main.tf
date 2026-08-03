@@ -13,6 +13,8 @@ resource "excloud_iam_service_account" "worker" {
   name = "terraform-worker"
 }
 
+resource "excloud_iam_api_key" "terraform" {}
+
 resource "excloud_iam_policy" "compute_read" {
   name = "terraform-compute-read"
 
@@ -45,4 +47,9 @@ output "service_account_id" {
 
 output "service_account_email" {
   value = excloud_iam_service_account.worker.email
+}
+
+output "iam_api_key_access_token" {
+  value     = excloud_iam_api_key.terraform.access_token
+  sensitive = true
 }

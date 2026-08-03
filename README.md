@@ -20,6 +20,7 @@ Use it to provision virtual machines, compute subnets, block volumes, snapshots,
 - `excloud_bucket_access_key`
 - `excloud_dns_zone`
 - `excloud_dns_record`
+- `excloud_iam_api_key`
 - `excloud_iam_service_account`
 - `excloud_iam_policy`
 - `excloud_iam_policy_binding`
@@ -57,7 +58,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "~> 0.7"
+      version = "~> 0.8"
     }
   }
 }
@@ -90,6 +91,7 @@ Supported attributes and corresponding environment variables:
 - `dns_base_url` / `EXCLOUD_DNS_BASE_URL`
 - `stream_base_url` / `EXCLOUD_STREAM_BASE_URL` (defaults to `https://stream.excloud.dev`)
 - `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` (defaults to `https://email.excloud.dev`)
+- `k8s_base_url` / `EXCLOUD_K8S_BASE_URL` (defaults to the K8s SDK endpoint)
 
 ## Example
 
@@ -136,6 +138,13 @@ resource "excloud_dns_record" "www" {
 
 resource "excloud_iam_service_account" "worker" {
   name = "terraform-worker"
+}
+
+resource "excloud_iam_api_key" "terraform" {}
+
+output "iam_api_key_access_token" {
+  value     = excloud_iam_api_key.terraform.access_token
+  sensitive = true
 }
 
 resource "excloud_iam_policy" "compute_read" {

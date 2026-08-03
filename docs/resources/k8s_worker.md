@@ -12,9 +12,10 @@ Manages an Excloud managed Kubernetes worker node.
 
 ```hcl
 resource "excloud_k8s_cluster" "prod" {
-  name      = "prod-cluster"
-  zone_id   = 1
-  subnet_id = 1
+  name                        = "prod-cluster"
+  zone_id                     = 1
+  subnet_id                   = 1
+  control_plane_instance_type = "m1a.medium"
 }
 
 resource "excloud_k8s_worker" "default" {
