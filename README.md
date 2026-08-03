@@ -1,8 +1,8 @@
 # Excloud Terraform Provider
 
-Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, Email, and managed Kubernetes resources.
+Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, Email, Secrets, and managed Kubernetes resources.
 
-Use it to provision virtual machines, compute subnets, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, Email sender domains/templates/SMTP credentials, and managed Kubernetes clusters/workers from Terraform.
+Use it to provision virtual machines, compute subnets, block volumes, snapshots, public IPv4 reservations, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM API keys/service accounts/policies, Stream (Kafka) clusters/topics/users/ACLs, Email sender domains/templates/SMTP credentials, write-only Secrets, and managed Kubernetes clusters/workers from Terraform.
 
 ## Resources
 
@@ -33,6 +33,7 @@ Use it to provision virtual machines, compute subnets, block volumes, snapshots,
 - `excloud_email_smtp_credential`
 - `excloud_email_configuration_set`
 - `excloud_email_suppression`
+- `excloud_secret`
 - `excloud_k8s_cluster`
 - `excloud_k8s_worker`
 
@@ -92,11 +93,25 @@ Supported attributes and corresponding environment variables:
 - `dns_base_url` / `EXCLOUD_DNS_BASE_URL`
 - `stream_base_url` / `EXCLOUD_STREAM_BASE_URL` (defaults to `https://stream.excloud.dev`)
 - `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` (defaults to `https://email.excloud.dev`)
+- `secrets_base_url` / `EXCLOUD_SECRETS_BASE_URL` (defaults to `https://secrets.excloud.dev`)
 - `k8s_base_url` / `EXCLOUD_K8S_BASE_URL` (defaults to the K8s SDK endpoint)
 
 ## Example
 
 ```hcl
+variable "database_password" {
+  type      = string
+  sensitive = true
+}
+
+resource "excloud_secret" "database_password" {
+  path  = "/app/database/password"
+  value = var.database_password
+}
+
+# Sensitive marks the value for Terraform UI redaction; it does not encrypt
+# state. Use an encrypted/protected Terraform state backend.
+
 resource "excloud_ssh_key" "main" {
   name       = "main-key"
   public_key = file("~/.ssh/id_ed25519.pub")

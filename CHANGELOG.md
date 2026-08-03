@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.10.0
+
+### Added
+
+- Add the `excloud_secret` resource for write-only secret creation, metadata refresh, deletion, and value version rotation through the Excloud Secrets API.
+- Add `secrets_base_url` / `EXCLOUD_SECRETS_BASE_URL` provider configuration.
+- Add gated Secrets acceptance coverage for refresh, version rotation, and cleanup.
+
+### Security
+
+- Secret reads never call `SecretReveal`; values are preserved only from prior sensitive Terraform state. `Sensitive` does not encrypt state, so use a protected state backend.
+
 ## v0.9.0
 
 ### Added

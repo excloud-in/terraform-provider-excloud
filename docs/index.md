@@ -1,12 +1,12 @@
 ---
 page_title: "Excloud Provider"
 description: |-
-  Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, Email, and managed Kubernetes resources.
+  Terraform provider for Excloud compute, storage, networking, object-storage, DNS, IAM, Stream, Email, Secrets, and managed Kubernetes resources.
 ---
 
 # Excloud Provider
 
-The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, subnets, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM API keys, service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, Email sender domains/templates/SMTP credentials, and managed Kubernetes clusters/workers.
+The Excloud provider manages Excloud infrastructure through the Excloud APIs. It currently supports compute instances, subnets, block volumes, snapshots, public IPv4s, security groups, SSH keys, DNS zones, S3-compatible buckets, IAM API keys, service accounts and policies, Stream (Kafka) clusters/topics/users/ACLs, Email sender domains/templates/SMTP credentials, write-only Secrets, and managed Kubernetes clusters/workers.
 
 ## Example Usage
 
@@ -15,7 +15,7 @@ terraform {
   required_providers {
     excloud = {
       source  = "excloud-dev/excloud"
-      version = "0.9.0"
+      version = "0.10.0"
     }
   }
 }
@@ -56,6 +56,7 @@ Supported attributes and corresponding environment variables:
 - `dns_base_url` / `EXCLOUD_DNS_BASE_URL`
 - `stream_base_url` / `EXCLOUD_STREAM_BASE_URL` (defaults to `https://stream.excloud.dev`)
 - `email_base_url` / `EXCLOUD_EMAIL_BASE_URL` (defaults to `https://email.excloud.dev`)
+- `secrets_base_url` / `EXCLOUD_SECRETS_BASE_URL` (defaults to `https://secrets.excloud.dev`)
 - `k8s_base_url` / `EXCLOUD_K8S_BASE_URL` (defaults to the K8s SDK endpoint)
 
 ## Available Resources
@@ -87,6 +88,7 @@ Supported attributes and corresponding environment variables:
 - `excloud_email_smtp_credential`
 - `excloud_email_configuration_set`
 - `excloud_email_suppression`
+- `excloud_secret`
 - `excloud_k8s_cluster`
 - `excloud_k8s_worker`
 
@@ -108,4 +110,4 @@ Supported attributes and corresponding environment variables:
 
 ## Safety
 
-Some resources create billable infrastructure, including compute instances, volumes, snapshots, public IPv4 reservations, object-storage buckets, and managed Kubernetes clusters. IAM policy bindings can grant access to Excloud resources. Review plans carefully before applying. Sensitive values such as bucket access keys, IAM API-key tokens, and Kubernetes kubeconfigs are stored in Terraform state.
+Some resources create billable infrastructure, including compute instances, volumes, snapshots, public IPv4 reservations, object-storage buckets, and managed Kubernetes clusters. IAM policy bindings can grant access to Excloud resources. Review plans carefully before applying. Sensitive values such as bucket access keys, IAM API-key tokens, secret values, and Kubernetes kubeconfigs are stored in Terraform state. `Sensitive` only redacts Terraform UI output; it does not encrypt state. Use a protected state backend. Secret refresh never calls the Secrets reveal endpoint, so imported secrets cannot recover their value.
